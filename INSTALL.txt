@@ -1,0 +1,30 @@
+LAD GedView 5.0 — quick installation (cPanel)
+=============================================
+
+Requirements: PHP 8.0–8.4 with pdo_mysql, mbstring, gd (most hostings have them);
+MySQL 5.7+ or MariaDB 10.3+; about 100 MB of disk space plus your media.
+
+1. Database: cPanel -> "MySQL Databases": create a database (e.g. user_tree),
+   a user with a strong password, and add the user to the database with
+   ALL PRIVILEGES. Write down the three names and the password.
+2. Files: cPanel -> "File Manager": open public_html (or your site folder),
+   upload LAD-GedView-5.0.zip, right-click -> Extract. Rename the folder if you
+   like, e.g. "tree". config.php and the folders index/ and media/ must be
+   writable by PHP (on cPanel the default permissions 644/755 are fine).
+3. Installer: open https://YOUR-SITE/tree/install.php and follow the steps:
+   database type MySQL, host "localhost", the database name, user and password
+   from step 1, table prefix "pgv_" (or any), then languages and finally the
+   administrator account. At the end click "Configure".
+4. Your tree: Admin -> Manage GEDCOMs -> Upload GEDCOM (or Add GEDCOM if you
+   copied the file to index/ by FTP), then follow the import steps.
+5. Privacy: Admin -> Manage GEDCOMs -> Privacy. By default living people are
+   hidden from visitors.
+
+Upgrading from PhpGedView 4.x: back up the database, config.php, index/ and
+media/. Extract the new files over the old installation WITHOUT replacing
+config.php, index/ and media/. Log in as administrator; the database is updated
+automatically. Press Ctrl+F5 in the browser.
+
+Security tips: delete install.php after installation is complete (or keep a
+copy offline), use HTTPS, and keep regular backups of the database and media/.
+Help: https://technologism.net/lad/support.php

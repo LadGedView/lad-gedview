@@ -1,0 +1,197 @@
+/* fix20: mobile layout for PhpGedView.
+   Everything is inside @media (max-width: 768px), so the desktop layout is unchanged. */
+
+/* helper classes set by js/mobile.js (no effect on desktop) */
+.pgv_m_scroll { max-width: 100%; }
+
+@media screen and (max-width: 768px) {
+
+	html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+	body { font-size: 15px; margin: 0; }
+
+	/* ---- generic: nothing wider than the screen ---- */
+	#content, #header, #footer { max-width: 100%; box-sizing: border-box; }
+	img, video, iframe, embed, object { max-width: 100%; }
+	img { height: auto; }
+	img.icon, .icon, .menuitem img, .submenuitem img { height: auto; max-width: none; }
+	img[width="1"], img[width="3"], img[height="1"], img[height="3"] { max-width: none; }
+	table { max-width: 100%; }
+	input[type="text"], input[type="password"], input[type="email"], input:not([type]), select, textarea {
+		max-width: 100%; box-sizing: border-box; font-size: 16px; min-height: 34px;
+	}
+	input[type="submit"], input[type="button"], input[type="reset"], button {
+		min-height: 36px; font-size: 15px; padding: 4px 10px;
+	}
+	a { -webkit-tap-highlight-color: rgba(255,140,0,0.3); }
+	#content a, .list_table a, td a { line-height: 1.5; }
+
+	/* containers that scroll instead of widening the page */
+	.pgv_m_scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; box-sizing: border-box; }
+	.pgv_m_scroll > table { max-width: none; }
+
+	/* ---- header: banner, user links, language / search ---- */
+	#header table { width: 100% !important; }
+	#header table.header { height: auto !important; background-size: cover !important; background-position: center center !important; }
+	#header table.header td[nowrap] { white-space: normal !important; }
+	#header table.header td { white-space: normal; }
+	#header td[width="30%"] { width: auto !important; }
+	#header form { margin: 2px 0; }
+	#header .lang_form, #header form { display: inline-block; }
+	#header div[style*="float"] { float: none !important; display: inline-block; margin: 3px !important; }
+	#header td[align="right"], #header td[align="left"] { text-align: center; }
+	#header div[align] { text-align: center !important; }
+
+	/* ---- hamburger menu ---- */
+	.pgv_m_toggle {
+		display: block; width: auto; margin: 6px; padding: 10px 14px; min-height: 44px;
+		font-size: 17px; font-weight: bold; text-align: left; cursor: pointer;
+		color: #fff; background: #3a3a3a; border: 1px solid #ff8c00; border-radius: 6px;
+	}
+	html[dir="rtl"] .pgv_m_toggle, body.rtl .pgv_m_toggle { text-align: right; }
+	.pgv_m_toggle .pgv_m_bars { display: inline-block; margin: 0 8px; font-size: 20px; line-height: 1; }
+	.pgv_m_menutable { display: none !important; }
+	.pgv_m_menutable.pgv_m_open { display: table !important; width: 100% !important; }
+	.pgv_m_menutable > tbody > tr, .pgv_m_menutable > tr { display: block; }
+	.pgv_m_menutable td { display: block !important; width: auto !important; padding: 0 !important; }
+	.pgv_m_menutable td:empty { display: none !important; }
+	#header .pgv_m_menutable .menuitem, #header .pgv_m_menutable .menuitem_rtl,
+	#header .pgv_m_menutable .menuitem_hover, #header .pgv_m_menutable .menuitem_hover_rtl {
+		display: block; text-align: left; font-size: 16px; padding: 0; border-bottom: 1px solid rgba(128,128,128,0.35);
+		position: relative;
+	}
+	#header .pgv_m_menutable .menuitem_rtl, #header .pgv_m_menutable .menuitem_hover_rtl { text-align: right; }
+	/* fix23: the touch tap fires the theme hover (change_class -> menuitem_hover); keep the link a full-width block then too */
+	#header .pgv_m_menutable .menuitem > a, #header .pgv_m_menutable .menuitem_rtl > a,
+	#header .pgv_m_menutable .menuitem_hover > a, #header .pgv_m_menutable .menuitem_hover_rtl > a {
+		display: block; padding: 11px 12px; min-height: 22px;
+	}
+	#header .pgv_m_menutable .menuitem img.icon, #header .pgv_m_menutable .menuitem_rtl img.icon,
+	#header .pgv_m_menutable .menuitem_hover img.icon, #header .pgv_m_menutable .menuitem_hover_rtl img.icon {
+		vertical-align: middle; margin: 0 8px; max-height: 28px; width: auto;
+	}
+	#header .pgv_m_menutable .menuitem br, #header .pgv_m_menutable .menuitem_rtl br,
+	#header .pgv_m_menutable .menuitem_hover br, #header .pgv_m_menutable .menuitem_hover_rtl br { display: none; }
+	.pgv_m_subtoggle {
+		position: absolute; top: 4px; right: 6px; width: 40px; height: 36px; line-height: 34px; text-align: center;
+		font-size: 16px; cursor: pointer; border: 1px solid rgba(255,140,0,0.6); border-radius: 5px; background: rgba(0,0,0,0.15);
+	}
+	.menuitem_rtl > .pgv_m_subtoggle, .menuitem_hover_rtl > .pgv_m_subtoggle { right: auto; left: 6px; }
+	/* submenus become inline lists, opened by the arrow */
+	#header .pgv_m_menutable .submenu, #header .pgv_m_menutable .submenu_rtl {
+		position: static !important; visibility: visible !important; display: none !important;
+		left: auto !important; right: auto !important; width: auto !important; border: 0 !important; background: transparent !important;
+	}
+	#header .pgv_m_menutable .pgv_m_subopen > .submenu, #header .pgv_m_menutable .pgv_m_subopen > div > .submenu,
+	#header .pgv_m_menutable .pgv_m_subopen > .submenu_rtl, #header .pgv_m_menutable .pgv_m_subopen > div > .submenu_rtl { display: block !important; }
+	#header .pgv_m_menutable .submenu .submenuitem, #header .pgv_m_menutable .submenu_rtl .submenuitem_rtl,
+	#header .pgv_m_menutable .submenu .submenuitem_rtl, #header .pgv_m_menutable .submenu div {
+		font-size: 15px; background: transparent !important;
+	}
+	#header .pgv_m_menutable .submenu a, #header .pgv_m_menutable .submenu_rtl a { display: block; padding: 9px 12px 9px 44px; }
+	#header .pgv_m_menutable .submenu_rtl a { padding: 9px 44px 9px 12px; }
+
+	/* ---- content ---- */
+	/* closed drop-down menus are visibility:hidden but still widen the page: clip them */
+	#content, #footer { position: relative; overflow-x: hidden; }
+	#content { padding: 2px 4px; }
+	h2, .title { font-size: 19px; }
+	#content td, #content th { font-size: 14px; }
+
+	/* individual / family page: picture and tabs */
+	#indi_main_table, #family_main_table { width: 100% !important; }
+	div.tabs, #tabs, .tab_list { max-width: 100%; overflow-x: auto; }
+
+	/* ---- charts: keep the chart as is, scroll inside its container; pinch zoom stays available ---- */
+	.pgv_m_chart {
+		position: relative;
+		overflow: auto !important; -webkit-overflow-scrolling: touch; max-width: 100% !important;
+		box-sizing: border-box; border: 1px solid rgba(128,128,128,0.4); padding-bottom: 6px;
+	}
+	.pgv_m_chart table { max-width: none; }
+	.pgv_m_chart img { max-width: none; height: auto; }
+	#pedigree_chart.pgv_m_chart, #pedigree_chart_rtl.pgv_m_chart { top: 0 !important; min-height: 60vh; }
+	#pedigree_chart.pgv_m_chart .person_box, #pedigree_chart_rtl.pgv_m_chart .person_box { max-width: none; }
+
+	/* footer */
+	#footer table { width: 100% !important; }
+	#footer td { white-space: normal; }
+}
+
+	/* ---- header: stack logo, user links, language and search ---- */
+	#header td.pgv_m_stack { display: block !important; width: auto !important; text-align: center !important; float: none !important; }
+	#header img[width="281"], #header img[src*="header"] { max-width: 100%; height: auto; }
+	#header input[type="text"] { width: 60%; max-width: 260px; }
+
+	/* ---- portal blocks: one column ---- */
+	#index_main_blocks, #index_small_blocks, #index_full_blocks { float: none !important; width: 100% !important; clear: both; }
+	.block, .blockcontent { max-width: 100%; box-sizing: border-box; }
+
+@media screen and (max-width: 480px) {
+	/* fix22: 'contain' shrank the 1px-wide barra.gif to a thin vertical orange line across the header */
+	#header table.header { background-size: cover !important; background-repeat: no-repeat !important; }
+	#content td, #content th { font-size: 14px; }
+}
+
+/* fix22: mobile overflow fixes */
+@media screen and (max-width: 768px) {
+	/* the closed (display:none) drop-down menu table still widened the header table to ~525px:
+	   make its wrapper a block so the header is exactly as wide as the screen */
+	#header table.pgv_m_menuwrap, #header table.pgv_m_menuwrap > tbody, #header table.pgv_m_menuwrap > tbody > tr,
+	#header table.pgv_m_menuwrap > tr { display: block !important; width: 100% !important; }
+	#header table.pgv_m_menuwrap > tbody > tr > td, #header table.pgv_m_menuwrap > tr > td { display: block !important; width: auto !important; }
+	#header, #content, #footer { max-width: 100vw; }
+
+	/* drop-down lists are as wide as their longest option; never wider than the screen */
+	select { max-width: calc(100vw - 40px) !important; }
+	#header select { max-width: calc(100vw - 24px) !important; }
+
+	/* long words, e-mail addresses and URLs may break instead of widening a block */
+	#content .blockcontent, #content .blockcontent a, #content td, #content p, #content div { overflow-wrap: break-word; word-wrap: break-word; }
+	#content .pgv_m_scroll, #content .pgv_m_chart { overflow-wrap: normal; word-wrap: normal; }
+}
+
+/* fix22: on phones the "View Details for ..." family navigator (220px) beside the facts
+   made the person page wider than the screen; put it under the facts instead */
+@media screen and (max-width: 768px) {
+	table.pgv_famenav_wrap { display: block; width: 100%; max-width: 100%; }
+	table.pgv_famenav_wrap > tbody, table.pgv_famenav_wrap > tbody > tr { display: block; width: 100%; }
+	table.pgv_famenav_wrap > tbody > tr > td { display: block; width: 100% !important; box-sizing: border-box; }
+	table.pgv_famenav_wrap > tbody > tr > td > table.optionbox { width: 100% !important; max-width: 100%; margin-top: 8px; }
+}
+
+/* fix23: on phones the person/family header table (photo | details | "Options for ...") was wider
+   than the screen and sat in a horizontal scroll box, so the options box was cut off at the right edge.
+   Put the options box on its own line under the photo and details. */
+@media screen and (max-width: 768px) {
+	table.facts_table:has(> tbody > tr > td > table.sublinks_table),
+	table.facts_table:has(> tr > td > table.sublinks_table),
+	table.facts_table:has(> tbody > tr > td > div.sublinks_table),
+	table.facts_table:has(> tr > td > div.sublinks_table) { display: block !important; width: 100% !important; max-width: 100%; }
+	table.facts_table:has(> tbody > tr > td > table.sublinks_table) > tbody,
+	table.facts_table:has(> tr > td > table.sublinks_table) > tbody,
+	table.facts_table:has(> tbody > tr > td > div.sublinks_table) > tbody,
+	table.facts_table:has(> tr > td > div.sublinks_table) > tbody { display: block; width: 100%; }
+	table.facts_table:has(> tbody > tr > td > table.sublinks_table) > tbody > tr,
+	table.facts_table:has(> tr > td > table.sublinks_table) > tbody > tr,
+	table.facts_table:has(> tbody > tr > td > div.sublinks_table) > tbody > tr,
+	table.facts_table:has(> tr > td > div.sublinks_table) > tbody > tr { display: flex; flex-wrap: wrap; align-items: flex-start; width: 100%; }
+	/* cells stay table-cells sized by their content: display:block made the details cell as wide as the
+	   whole row, so it wrapped under the photo, and the cell with the facts became only screen-wide,
+	   which squeezed the label column of the facts table (e.g. "Внести изменения" broke inside words) */
+	table.facts_table:has(> tbody > tr > td > table.sublinks_table) > tbody > tr > td,
+	table.facts_table:has(> tr > td > table.sublinks_table) > tbody > tr > td,
+	table.facts_table:has(> tbody > tr > td > div.sublinks_table) > tbody > tr > td,
+	table.facts_table:has(> tr > td > div.sublinks_table) > tbody > tr > td { box-sizing: border-box; max-width: 100%; }
+	table.facts_table > tbody > tr > td.noprint:has(> table.sublinks_table),
+	table.facts_table > tbody > tr > td.noprint:has(> div.sublinks_table),
+	table.facts_table > tr > td.noprint:has(> table.sublinks_table),
+	table.facts_table > tr > td.noprint:has(> div.sublinks_table) { flex: 1 0 100%; width: 100% !important; }
+	table.facts_table td.noprint > table.sublinks_table { max-width: 100%; }
+}
+
+/* fix23: phones: keep the label column of the facts table wide enough for whole words
+   (as in fix22); the facts table may scroll sideways inside its wrapper if needed */
+@media screen and (max-width: 768px) {
+	#content td.descriptionbox.width20, #content td.descriptionbox.width20 div, #content td.descriptionbox.width20 a { white-space: nowrap; overflow-wrap: normal; word-wrap: normal; word-break: normal; }
+	#content td.descriptionbox.width20 div[style*="width:25px"] { width: auto !important; min-width: 25px; }
+}

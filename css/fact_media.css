@@ -1,0 +1,50 @@
+/* fix22: media strip of a fact (Personal Facts and Details) */
+.pgv_fmedia { float: right; display: flex; align-items: center; max-width: 46%; margin: 0 0 6px 12px; }
+html[dir="rtl"] .pgv_fmedia, .rtl .pgv_fmedia { float: left; margin: 0 12px 6px 0; }
+.pgv_fmedia_strip { display: flex; flex-direction: row; gap: 8px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding: 2px; max-width: 100%; }
+.pgv_fmedia_item { flex: 0 0 auto; width: 96px; text-align: center; scroll-snap-align: start; }
+.pgv_fmedia_item a { display: block; text-decoration: none; }
+.pgv_fmedia_thumb { position: relative; display: flex; align-items: center; justify-content: center; width: 92px; height: 72px; overflow: hidden; }
+.pgv_fmedia_thumb img.thumbnail { max-width: 90px; max-height: 70px; width: auto; height: auto; float: none; margin: 0; }
+.pgv_fmedia_play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; line-height: 30px; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; font-size: 15px; text-align: center; padding-left: 2px; box-sizing: border-box; }
+.pgv_fmedia_badge { position: absolute; right: 4px; bottom: 2px; color: #fff; background: rgba(0,0,0,0.6); border-radius: 50%; width: 20px; height: 20px; line-height: 20px; font-size: 13px; }
+.pgv_fmedia_title { display: block; font-size: 11px; line-height: 1.25; max-height: 2.6em; overflow: hidden; word-wrap: break-word; overflow-wrap: anywhere; }
+.pgv_fmedia_arrow { display: none; flex: 0 0 auto; width: 24px; height: 48px; padding: 0; cursor: pointer; font-size: 16px; color: #ff8c00; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,140,0,0.5); border-radius: 4px; }
+.pgv_fmedia_many .pgv_fmedia_arrow { display: block; }
+#CB_FmediaFrame { z-index: 5; }
+@media screen and (max-width: 768px) {
+	/* the facts table sits in a horizontally scrollable wrapper on phones, so a percentage
+	   width would follow the widened table; limit the strip to the screen width instead */
+	.pgv_fmedia, html[dir="rtl"] .pgv_fmedia, .rtl .pgv_fmedia { float: none; clear: both; max-width: calc(100vw - 28px); width: calc(100vw - 28px); margin: 8px 0 4px 0; box-sizing: border-box; }
+	.pgv_fmedia_arrow { display: none !important; }
+	.pgv_fmedia_strip { width: 100%; }
+}
+
+/* fix23: main file of a fact as before fix22, other files in a strip to its right */
+.pgv_fmedia_wrap { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; clear: both; max-width: 100%; }
+html[dir="rtl"] .pgv_fmedia_wrap, .rtl .pgv_fmedia_wrap { flex-direction: row-reverse; }
+.pgv_fmedia_main { flex: 0 1 auto; min-width: 0; }
+.pgv_fmedia_wrap .pgv_fmedia, html[dir="rtl"] .pgv_fmedia_wrap .pgv_fmedia, .rtl .pgv_fmedia_wrap .pgv_fmedia {
+	float: none; flex: 1 1 0; min-width: 0; max-width: none; margin: 0;
+}
+@media screen and (max-width: 768px) {
+	.pgv_fmedia_wrap, html[dir="rtl"] .pgv_fmedia_wrap, .rtl .pgv_fmedia_wrap { flex-direction: column; align-items: stretch; gap: 6px; }
+	.pgv_fmedia_wrap .pgv_fmedia, html[dir="rtl"] .pgv_fmedia_wrap .pgv_fmedia, .rtl .pgv_fmedia_wrap .pgv_fmedia {
+		flex: 0 0 auto; max-width: calc(100vw - 28px); width: calc(100vw - 28px);
+	}
+}
+
+/* fix23: edit fact form, Multimedia Object rows: choose main / unlink */
+.pgv_obje_ctl { display: inline-block; margin: 0 6px; white-space: nowrap; vertical-align: middle; }
+.pgv_obje_ctl label { cursor: pointer; }
+.pgv_obje_unlink { cursor: pointer; font-size: 12px; padding: 1px 8px; }
+.pgv_obje_removed { opacity: 0.55; text-decoration: line-through; }
+.pgv_obje_undo { cursor: pointer; font-size: 12px; padding: 1px 8px; }
+tr[id*="_PGVMAIN"] { display: none; } /* row id is e.g. INDI__PGVMAIN_tr */ /* fix23: stored main media of a fact, edited via the Main radio */
+
+/* fix23: "Mobile version" link in the header (install the web app) */
+.pgv_install_wrap { margin: 0 0 2px 0; font-size: 12px; }
+a.pgv_install_link { color: #ffb347; text-decoration: underline; white-space: nowrap; cursor: pointer; }
+#pgv_install_box { position: fixed; z-index: 100000; left: 50%; top: 30%; transform: translate(-50%, -30%); width: min(92vw, 420px); box-sizing: border-box; padding: 14px 16px; background: #2b2b2b; color: #eee; border: 2px solid #ff8c00; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.6); font-size: 15px; line-height: 1.45; text-align: start; }
+#pgv_install_box .pgv_install_title { font-weight: bold; color: #ffb347; margin-bottom: 6px; }
+#pgv_install_box .pgv_install_close { margin-top: 10px; }

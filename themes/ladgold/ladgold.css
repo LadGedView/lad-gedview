@@ -1,0 +1,278 @@
+/* LAD Gold theme: dark charcoal with gold/amber accents, matching the LAD header image.
+ * Loaded after style.css / modules.css. Based on the Xenea theme (phpGedView, GPL v2). */
+
+:root {
+	--lad-bg: #1b1b1b;
+	--lad-bg2: #232323;
+	--lad-panel: #262626;
+	--lad-panel2: #2e2e2e;
+	--lad-line: #4a4030;
+	--lad-line2: #6b5a36;
+	--lad-gold: #e0b44f;
+	--lad-gold2: #f3d38a;
+	--lad-amber: #d9a03a;
+	--lad-text: #e8e2d6;
+	--lad-muted: #b9b1a3;
+	--lad-link: #f0c66a;
+}
+
+html { background: var(--lad-bg); }
+body, body#body {
+	background: var(--lad-bg) !important;
+	color: var(--lad-text) !important;
+	background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.018) 0 1px, rgba(0,0,0,0) 1px 4px) !important;
+}
+body, td, th, div, span, p, li { color: inherit; }
+#content, #footer { color: var(--lad-text); }
+
+a, a.link, .link { color: var(--lad-link); }
+a:hover, a.link:hover { color: var(--lad-gold2); }
+a:visited { color: #d8b46a; }
+
+/* ---------- header image ---------- */
+#header { background: #161616; }
+.lad-hero { position: relative; width: 100%; overflow: hidden; background: #161616; line-height: 0; }
+.lad-hero picture { display: block; }
+.lad-hero-img { display: block; width: 100%; height: auto; }
+.lad-hero-shade {
+	position: absolute; inset: 0; pointer-events: none;
+	background: linear-gradient(90deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.25) 28%, rgba(10,10,10,0) 50%),
+	            linear-gradient(0deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0) 30%);
+}
+.lad-hero-text {
+	position: absolute; left: 3.2%; bottom: 9%; line-height: 1.1; z-index: 2;
+	text-shadow: 0 2px 6px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.7);
+}
+.rtl .lad-hero-text { left: auto; right: 3.2%; }
+.lad-brand { font-family: Georgia, "Times New Roman", serif; font-weight: bold; letter-spacing: 0.02em; font-size: clamp(26px, 4.6vw, 64px); white-space: nowrap; }
+.lad-brand-lad { color: #f6cf72; }
+.lad-brand-gv { color: #e8b84e; font-style: italic; }
+.lad-brand-ver { color: #c9c2b4; font-size: 0.45em; vertical-align: super; font-style: normal; }
+.lad-hero-ged { margin-top: 0.35em; color: #efe6d2; font-size: clamp(12px, 1.35vw, 19px); font-family: Verdana, Arial, sans-serif; }
+.lad-hero-search { position: absolute; right: 1.2%; top: 4%; z-index: 3; line-height: normal; margin: 0; white-space: nowrap; }
+.rtl .lad-hero-search { right: auto; left: 1.2%; }
+.lad-hero-search input[type=text] { width: 170px; }
+
+/* phones: keep the picture readable, crop a little from the sides keeping the tree and portraits */
+@media (max-width: 600px) {
+	.lad-hero { height: 150px; }
+	.lad-hero picture, .lad-hero-img { height: 150px; }
+	.lad-hero-img { object-fit: cover; object-position: 38% 50%; }
+	.lad-hero-text { left: 3%; bottom: 8%; }
+	.lad-brand { font-size: 28px; }
+	.lad-hero-ged { font-size: 12px; max-width: 70vw; }
+	.lad-hero-search { top: auto; bottom: 6%; right: 2%; }
+	.lad-hero-search input[type=text] { width: 110px; }
+}
+
+/* ---------- user bar and menu ---------- */
+.lad-userbar, .lad-userbar td, table.lad-userbar-in, table.lad-userbar-in td { background: #202020 !important; color: var(--lad-text) !important; }
+table.lad-userbar-in { border-top: 1px solid var(--lad-line); border-bottom: 1px solid #111; }
+.blanco, .blanco a, #favdate, #favtheme { color: #d8cfbf !important; }
+#header table[bgcolor="#FFFFFF"] { background: #242424 !important; border-color: var(--lad-line) !important; }
+#header table[style*="sombra"] { background-image: none !important; background: linear-gradient(180deg, #3a3020, #1b1b1b) !important; height: 3px !important; }
+
+.menuitem, .menuitem_rtl, .menuitem a, .menuitem_rtl a { color: #ecd9a6 !important; }
+.menuitem img, .menuitem_rtl img { filter: grayscale(0.2) sepia(0.35) brightness(1.15); }
+.menuitem_hover, .menuitem_hover_rtl { background-color: #3a3122 !important; color: #fff3d0 !important; }
+.submenu, .submenu_rtl, .themesubmenu, .favsubmenu {
+	background-color: #2a2a2a !important; border: 1px solid var(--lad-line2) !important; color: var(--lad-text) !important;
+	box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+.submenuitem, .submenuitem_rtl, .submenuitem a, .submenuitem_rtl a, .thememenuitem, .thememenuitem a, .favmenuitem, .favmenuitem a,
+.favsubmenuitem a, .favsubmenuitem_selected a { color: #eadfc8 !important; background-color: transparent !important; }
+.submenuitem_hover, .submenuitem_hover_rtl, .thememenuitem_hover, .favmenuitem_hover, .favsubmenuitem_hover a { background-color: #4a3c22 !important; color: #fff3d0 !important; }
+
+/* ---------- forms ---------- */
+input, select, textarea, .formField {
+	background-color: #303030; color: #f0eadf; border: 1px solid #6b5a36;
+}
+input[type=submit], input[type=button], input[type=reset], button, .button {
+	background: linear-gradient(180deg, #4a3c22, #332a19) !important; color: #f6d98c !important; border: 1px solid #a8843a !important; border-radius: 4px; cursor: pointer;
+}
+input[type=submit]:hover, input[type=button]:hover, button:hover { background: linear-gradient(180deg, #5c4a2a, #40341f) !important; color: #fff1c8 !important; }
+input[type=checkbox], input[type=radio] { accent-color: #d9a03a; }
+
+/* ---------- tables, blocks, facts ---------- */
+.block { color: var(--lad-text); }
+.blockcontent, .small_inner_block, .normal_inner_block { background-color: var(--lad-panel) !important; color: var(--lad-text) !important; border-color: var(--lad-line) !important; }
+.blockheader td, .blockh1, .blockh2, .blockh3, .blockhc { color: var(--lad-gold2) !important; }
+.blockhc, .blockhc b, .blockhc a { color: var(--lad-gold2) !important; }
+
+.facts_table, .facts_table_rtl, .gedcom_table { background-color: var(--lad-panel) !important; color: var(--lad-text) !important; border-color: var(--lad-line) !important; }
+.facts_label, .facts_label02, .facts_label03, .facts_labelred, .facts_labelblue, .descriptionbox, .list_label, .list_label_wrap, .details_label {
+	background-color: #2f2a22 !important; color: #e9d6a8 !important; border-color: var(--lad-line) !important;
+}
+.facts_value, .facts_value02, .facts_valuered, .facts_valueblue, .optionbox, .list_value, .list_value_wrap, .list_item {
+	background-color: #262626 !important; color: var(--lad-text) !important; border-color: #3a3a3a !important;
+}
+.descriptionbox a, .facts_label a { color: var(--lad-link); }
+.topbottombar, .subbar { background-color: #2f2a22 !important; color: var(--lad-gold2) !important; }
+
+.tabs_table { background-color: transparent !important; }
+.tab_cell_active { background-color: #3a3122 !important; color: var(--lad-gold2) !important; border-color: var(--lad-line2) !important; }
+.tab_cell_inactive, .tab_cell_inactive_empty { background-color: #242424 !important; color: #cfc5b2 !important; border-color: #3d3d3d !important; }
+.tab_cell_inactive a, .tab_cell_inactive_empty a { color: #d9c79e !important; }
+.tab_active_bottom { background-color: #3a3122 !important; }
+.tab_inactive_bottom, .tab_inactive_bottom_right { background-color: #242424 !important; }
+
+.list_table { background-color: var(--lad-panel) !important; color: var(--lad-text); }
+.list_table td, .list_table th { border-color: #3a3a3a; }
+
+h1, h2, h3, h4, .name_head { color: var(--lad-gold2); }
+.name_head a { color: var(--lad-gold2); }
+
+/* ---------- charts: male / female stay distinguishable, harmonised with gold ---------- */
+.person_box, .person0, .person3 {
+	background-color: #2c2c2c !important; border: 1px solid #8a8a8a !important; color: var(--lad-text) !important;
+}
+.person_boxNN, .person1, .person5 { /* male */
+	background-color: #1f2c3a !important; border: 1px solid #6f9cc9 !important; color: #e6eef7 !important;
+}
+.person_boxF, .person2, .person4 { /* female */
+	background-color: #3a2329 !important; border: 1px solid #cf8a9a !important; color: #f7e8ec !important;
+}
+.person_box a, .person_boxNN a, .person_boxF a, .person0 a, .person1 a, .person2 a, .person3 a, .person4 a, .person5 a { color: #f0c66a !important; }
+.name1, .name2, .details1, .details2 { color: inherit; }
+.details1, .details2 { color: #d6cfc2 !important; }
+.namered { color: #ff9a9a !important; }
+.nameblue { color: #9cc4ff !important; }
+.pedigree_form, .pedigree_table { color: var(--lad-text); }
+#pedigree_chart { color: var(--lad-text); }
+.pedigree_form table, .pedigree_form td { color: var(--lad-text); }
+
+/* hourglass / charts lines keep their own colours */
+
+/* ---------- misc ---------- */
+.error, .largeError { color: #ff8a7a !important; }
+.warning { color: #ffb070 !important; }
+.messagebox, .news_box { background-color: var(--lad-panel) !important; color: var(--lad-text) !important; border-color: var(--lad-line) !important; }
+.helpheader { background-color: #3a3122 !important; color: var(--lad-gold2) !important; }
+.helptext, .helpstart { background-color: #262626 !important; color: var(--lad-text) !important; }
+.current_day { background-color: #4a3c22 !important; color: #fff1c8 !important; }
+.cal_day, .rtl_cal_day { color: var(--lad-text); }
+.starredname { color: var(--lad-gold2) !important; }
+.search_hit { background-color: #6b5318 !important; color: #fff !important; }
+.change_new { background-color: #1f3a24 !important; color: #d8f5dc !important; }
+.change_old { background-color: #3a1f1f !important; color: #f5d8d8 !important; }
+.note_details { color: var(--lad-text); }
+#footer, #footer a { color: #cfc5b2 !important; }
+#footer a { color: var(--lad-link) !important; }
+.lad-attribution, .lad-attribution a { color: #b9b1a3 !important; }
+hr { border-color: var(--lad-line); color: var(--lad-line); }
+
+/* cookie policy block */
+#cookie_policy .blockcontent { background-color: #232323 !important; color: var(--lad-text) !important; border: 1px solid var(--lad-line) !important; }
+
+/* charts landing page */
+.pgv_charts_card { background: #262626 !important; border-color: #5a4c30 !important; color: var(--lad-text) !important; }
+.pgv_charts_card.center { border-color: #d9a03a !important; }
+.pgv_charts_fav a { color: var(--lad-link) !important; border-color: #6b5a36 !important; }
+.pgv_charts_fav a.selected { background: #4a3c22 !important; color: #fff1c8 !important; }
+
+/* dhtmlX tabbar (individual page tabs in some views) */
+div.dhx_tabbar_zone, .dhx_tablist_zone { background: transparent; }
+
+
+/* ---------- fixes after first screenshots ---------- */
+.block, #cookie_policy { background-color: var(--lad-panel) !important; border-color: var(--lad-line) !important; color: var(--lad-text) !important; }
+.block td, .block th, .block div, .block span { border-color: #3a3a3a; }
+.label, .field, .date, .age, .parentdeath, #content span.date { color: var(--lad-text); }
+.label { color: #e9d6a8 !important; }
+.sublinks_table, .sublinks_cell { background-color: #2a2a2a !important; color: var(--lad-text) !important; border-color: var(--lad-line) !important; }
+.sublinks_cell a { color: var(--lad-link) !important; }
+#content font[color], #content font { color: inherit; }
+
+/* search box sits in the user bar under the header image, so it never covers the portraits */
+.lad-hero-search { position: static; display: inline-block; margin: 2px 6px; line-height: normal; white-space: nowrap; }
+.lad-hero-search input[type=text] { width: 170px; }
+.lad-userbar-search { width: 1%; white-space: nowrap; }
+@media (max-width: 600px) {
+	.lad-hero-search { position: static; }
+	.lad-hero-search input[type=text] { width: 120px; }
+}
+
+/* ---------- LAD: livelier GEDCOM Welcome page (index.php?ctype=gedcom) ---------- */
+.lad-welcome { max-width: 1180px; margin: 10px auto 4px; padding: 0 8px; text-align: left; font-family: Georgia, "Times New Roman", serif; }
+.lad-welcome-hero { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #7a6334;
+	background: radial-gradient(ellipse at 20% 0%, #3a3020 0%, #241f18 45%, #171717 100%);
+	box-shadow: 0 0 0 1px rgba(224,180,79,0.12), 0 10px 30px rgba(0,0,0,0.45); }
+.lad-welcome-hero-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-right: 18px; opacity: 0.55;
+	-webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.9) 70%); mask-image: linear-gradient(90deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.9) 70%); }
+.lad-welcome-hero-bg img { width: 92px; height: 92px; object-fit: cover; border-radius: 50%; border: 2px solid #c9a24e; box-shadow: 0 0 14px rgba(224,180,79,0.35); filter: sepia(0.25); }
+.lad-welcome-hero-bg img:nth-child(even) { width: 70px; height: 70px; transform: translateY(34px); }
+.lad-welcome-hero-bg img:nth-child(3n) { transform: translateY(-30px); }
+.lad-welcome-hero-body { position: relative; z-index: 1; padding: 30px 34px 32px; max-width: 720px; }
+.lad-welcome-kicker { color: #d9a03a; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-family: Arial, sans-serif; }
+.lad-welcome h2.lad-welcome-title { margin: 8px 0 10px; padding: 0; font-size: 36px; line-height: 1.15; color: #f6df9f !important; background: none !important; border: 0 !important; text-shadow: 0 2px 10px rgba(0,0,0,0.6); font-weight: normal; }
+.lad-welcome-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 4px 0 12px; font-family: Arial, sans-serif; font-size: 14px; color: #cfc6b6; }
+.lad-welcome-stats b { color: #f0c66a; font-size: 17px; }
+.lad-welcome-lead { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #e8e2d6 !important; max-width: 600px; }
+a.lad-welcome-cta, a.lad-welcome-cta:visited { display: inline-block; padding: 12px 24px; border-radius: 28px; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-decoration: none;
+	color: #1b1408 !important; background: linear-gradient(180deg, #f6dc96 0%, #e0b44f 55%, #c4942f 100%); border: 1px solid #f3d38a; box-shadow: 0 4px 16px rgba(224,180,79,0.35); }
+a.lad-welcome-cta:hover { background: linear-gradient(180deg, #fff0c0 0%, #ecc263 55%, #d3a23a 100%); color: #000 !important; }
+.lad-welcome-cta-icon { margin-right: 4px; }
+.lad-welcome-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 6px; }
+a.lad-welcome-card, a.lad-welcome-card:visited { display: block; padding: 14px 14px 12px; border-radius: 12px; text-decoration: none; color: #e8e2d6 !important;
+	background: linear-gradient(180deg, #2b2b2b, #232323); border: 1px solid #4a4030; transition: border-color .15s, transform .15s, box-shadow .15s; font-family: Arial, sans-serif; }
+a.lad-welcome-card:hover { border-color: #d9a03a; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.4), 0 0 12px rgba(224,180,79,0.2); }
+.lad-welcome-card-icon { display: block; font-size: 26px; line-height: 1.1; color: #f0c66a; margin-bottom: 6px; }
+.lad-welcome-card b { display: block; color: #f3d38a; font-size: 15px; margin-bottom: 3px; }
+.lad-welcome-card small { display: block; color: #b9b1a3; font-size: 12px; line-height: 1.35; }
+.lad-welcome-portraits { margin: 14px 0 4px; padding: 12px 14px 10px; border-radius: 12px; background: #212121; border: 1px solid #4a4030; }
+.lad-welcome-portraits-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-family: Arial, sans-serif; }
+.lad-welcome-portraits-head b { color: #f3d38a; font-size: 15px; font-family: Georgia, serif; }
+.lad-welcome-portraits-head a { font-size: 13px; }
+.lad-welcome-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-color: #6b5a36 #1b1b1b; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+a.lad-welcome-portrait, a.lad-welcome-portrait:visited { flex: 0 0 104px; text-align: center; text-decoration: none; color: #d8cfbf !important; scroll-snap-align: start; font-family: Arial, sans-serif; }
+.lad-welcome-portrait-img { display: block; width: 92px; height: 92px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden; border: 2px solid #8a7240; background: #2e2e2e; box-shadow: 0 0 10px rgba(0,0,0,0.5); transition: border-color .15s, box-shadow .15s; }
+.lad-welcome-portrait-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a.lad-welcome-portrait:hover .lad-welcome-portrait-img { border-color: #f0c66a; box-shadow: 0 0 14px rgba(224,180,79,0.5); }
+.lad-welcome-portrait-name { display: block; font-size: 12px; line-height: 1.25; max-height: 2.5em; overflow: hidden; }
+.lad-welcome-portrait-years { display: block; font-size: 11px; color: #a89f90; }
+.lad-welcome-more { display: flex; align-items: center; gap: 12px; margin: 16px 0 6px; color: #b9a77e; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-family: Arial, sans-serif; }
+.lad-welcome-more:before, .lad-welcome-more:after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(122,99,52,0), #7a6334); }
+.lad-welcome-more:after { background: linear-gradient(90deg, #7a6334, rgba(122,99,52,0)); }
+
+/* standard PGV Welcome / MyGedView blocks: dark cards with subtle gold borders */
+#index_main_blocks, #index_small_blocks, #index_full_blocks { box-sizing: border-box; }
+#index_main_blocks .block, #index_small_blocks .block, #index_full_blocks .block {
+	margin: 0 6px 14px !important; border: 1px solid #4a4030 !important; border-radius: 10px; overflow: hidden;
+	background: #232323 !important; box-shadow: 0 3px 12px rgba(0,0,0,0.3); }
+#index_main_blocks .blockheader, #index_small_blocks .blockheader, #index_full_blocks .blockheader { background: transparent !important; }
+#index_main_blocks .blockhc, #index_small_blocks .blockhc, #index_full_blocks .blockhc {
+	background: linear-gradient(180deg, #332c1f, #2a251c) !important; color: #f3d38a !important; border-bottom: 1px solid #4a4030 !important;
+	padding: 7px 10px !important; font-size: 14px; letter-spacing: 0.3px; }
+#index_main_blocks .blockcontent, #index_small_blocks .blockcontent, #index_full_blocks .blockcontent { padding: 8px 10px; line-height: 1.45; }
+#index_main_blocks .blockconfig, #index_small_blocks .blockconfig { background: transparent !important; }
+@media (max-width: 900px) {
+	.lad-welcome-actions { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+	.lad-welcome { padding: 0 2px; }
+	.lad-welcome-hero-body { padding: 20px 16px 22px; }
+	.lad-welcome h2.lad-welcome-title { font-size: 26px; }
+	.lad-welcome-lead { font-size: 14px; }
+	.lad-welcome-hero-bg { opacity: 0.22; padding-right: 4px; -webkit-mask-image: none; mask-image: none; justify-content: flex-end; }
+	.lad-welcome-hero-bg img { width: 64px; height: 64px; }
+	a.lad-welcome-cta { display: block; text-align: center; padding: 12px 14px; }
+	.lad-welcome-actions { gap: 8px; }
+	a.lad-welcome-card { padding: 10px; }
+	a.lad-welcome-portrait { flex-basis: 86px; }
+	.lad-welcome-portrait-img { width: 76px; height: 76px; }
+}
+
+/* ---------- theme switcher select ---------- */
+.lad-theme-switcher { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; vertical-align: middle; font-family: Arial, sans-serif; font-size: 12px; }
+.lad-theme-select {
+	background: #2b251c !important; color: #f3d38a !important; border: 1px solid #8a7240 !important;
+	border-radius: 5px; padding: 2px 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.lad-theme-select:hover, .lad-theme-select:focus { border-color: #f0c66a !important; outline: none; }
+
+/* ---------- userbar alignment & Search box width polish ---------- */
+.lad-userbar #favtheme { display: inline-block; vertical-align: middle; margin-right: 10px; }
+.lad-hero-search input[type=text] { min-width: 165px; width: 170px !important; padding: 2px 6px; box-sizing: border-box; }
+@media (max-width: 600px) {
+	.lad-hero-search input[type=text] { min-width: 115px; width: 120px !important; }
+}

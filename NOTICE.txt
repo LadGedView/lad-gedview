@@ -1,0 +1,19 @@
+LAD GedView 5.0 — based on PhpGedView 4.3.0 by the PhpGedView project; modifications © 2026 LaDGedView.
+
+PhpGedView 4.3.0
+  Copyright (C) 2002 to 2016 PGV Development Team (the PhpGedView project,
+  http://www.phpgedview.net/ , https://sourceforge.net/projects/phpgedview/ ).
+  Licensed under the GNU General Public License, version 2 or later.
+
+LAD modifications (2026)
+  Copyright (C) 2026 LaDGedView. Licensed under the GNU General
+  Public License, version 2 or later, like the original work.
+  Changes: PHP 8.x compatibility, security and bug fixes, mobile layout and
+  progressive web app files, LAD branding (name, version, footer attribution).
+
+Third-party components bundled with PhpGedView (PEAR, SOAP, JavaScript libraries,
+fonts, themes) keep their own copyright notices and licences in their folders.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.

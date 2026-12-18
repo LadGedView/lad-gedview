@@ -1,0 +1,26 @@
+# LaD GedView 5.0 — files created at runtime on an installed site.
+# Never commit your own tree data, media or a configured config.php with database credentials.
+
+# GEDCOM files, backups and logs written by the site
+/index/*
+!/index/.htaccess
+!/index/index.php
+
+# Uploaded photos and media
+/media/*
+!/media/index.php
+!/media/MediaInfo.txt
+!/media/thumbs/
+/media/thumbs/*
+!/media/thumbs/index.php
+!/media/thumbs/ThumbsInfo.txt
+
+# Local backups / editor files
+*.log
+*.bak
+*.sql
+*.sql.gz
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
